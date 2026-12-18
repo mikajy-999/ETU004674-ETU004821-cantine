@@ -1,4 +1,4 @@
-# Journal de travail : ETU004821
+# Journal de travail : ETU4821
 
 > Copiez ce fichier dans `journal/` sous le nom `journal-ETU<numéro>.md` (avec votre numéro d'étudiant), puis remplissez-le au fil du travail.
 
@@ -14,7 +14,9 @@ Une ligne par tâche (ou par correction importante).
 
 | Date | Tâche | Hash du commit | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
 |---|---|---|---|---|
-| 2026-12-18 13:51 | clone du depot, composer install,php bin/init-db.php, page affichée | 33a93f9 | Page d'accueil affichée | Lecture du premier commit « cantine-s3-Andriamanantsoa-Rakotovao » en ligne avec Mikajy |
+| 2026-12-18 13:51 | clone du depot, composer install,php bin/init-db.php, page affichée | 68cde4d | Page d'accueil affichée | Lecture du premier commit « cantine-s3-Andriamanantsoa-Rakotovao » en ligne avec Mikajy |
+| 2026-12-18 14:49 | Relecture de T1 de Mikajy (route de réservation) | | N1-11 | aucun probleme releve |
+| | | | | |
 | | | | | |
 | | | | | |
 
