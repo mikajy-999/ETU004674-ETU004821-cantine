@@ -15,8 +15,8 @@ Une ligne par tâche (ou par correction importante).
 | Date | Tâche | Hash du commit | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
 |---|---|---|---|---|
 | 2026-12-18 13:51 | clone du depot, composer install,php bin/init-db.php, page affichée | 68cde4d | Page d'accueil affichée | Lecture du premier commit « cantine-s3-Andriamanantsoa-Rakotovao » en ligne avec Mikajy |
-| 2026-12-18 14:49 | Relecture de T1 de Mikajy (route de réservation) | | N1-11 | aucun probleme releve |
-| | | | | |
+| 2026-12-18 14:49 | Relecture de T1 de Mikajy (route de réservation) | 38213fb | N1-11 | aucun probleme releve |
+| 2026-12-18 15:23 | Relecture croisée de T2 de Mikajy (R1 et R2) |  | N1-01 à N1-14 | Anjamahefa : contrôles R1/R2 cohérents avec l’énoncé ; exécution des essais à faire |
 | | | | | |
 | | | | | |
 
