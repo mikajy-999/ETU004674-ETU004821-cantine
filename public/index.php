@@ -32,14 +32,66 @@ Flight::route('GET /', static function () use ($afficherAccueil): void {
 
 Flight::route('POST /reserver', static function () use ($afficherAccueil): void {
     $donnees = Flight::request()->data->getData();
-    $client = $donnees['client'] ?? '';
-    $menu = $donnees['menu'] ?? '';
-    $couverts = $donnees['couverts'] ?? '';
-    $dateDebut = $donnees['date_debut'] ?? '';
-    $dateFin = $donnees['date_fin'] ?? '';
-    $dateJour = $donnees['date_jour'] ?? '';
+    $texte = static fn (string $champ): string => is_string($donnees[$champ] ?? null)
+        ? $donnees[$champ]
+        : '';
+    $saisie = [
+        'client' => $texte('client'),
+        'menu' => $texte('menu'),
+        'couverts' => $texte('couverts'),
+        'date_debut' => $texte('date_debut'),
+        'date_fin' => $texte('date_fin'),
+    ];
+    $dateJour = $texte('date_jour');
+    $client = trim($saisie['client']);
+    $couvertsTexte = $saisie['couverts'];
+    $couvertsValides = preg_match('/\A[0-9]+\z/', $couvertsTexte) === 1;
+    $couverts = $couvertsValides ? (int) $couvertsTexte : 0;
 
     $pdo = Database::connexion();
+    $requeteMenu = $pdo->prepare('SELECT code FROM menus WHERE code = :menu');
+    $requeteMenu->execute([':menu' => $saisie['menu']]);
+    $menuExiste = $requeteMenu->fetchColumn() !== false;
+
+    if (
+        mb_strlen($client) < 1
+        || mb_strlen($client) > 40
+        || !$couvertsValides
+        || $couverts < 1
+        || $couverts > 50
+        || !$menuExiste
+    ) {
+        $afficherAccueil($dateJour, 'R1 : vérifiez le nom, les couverts et le menu.', 'erreur', $saisie);
+        return;
+    }
+
+    $dateValide = static function (string $texte): ?DateTimeImmutable {
+        $date = DateTimeImmutable::createFromFormat('!Y-m-d', $texte);
+        $erreurs = DateTimeImmutable::getLastErrors();
+
+        if (
+            $date === false
+            || ($erreurs !== false && ($erreurs['warning_count'] > 0 || $erreurs['error_count'] > 0))
+            || $date->format('Y-m-d') !== $texte
+        ) {
+            return null;
+        }
+
+        return $date;
+    };
+    $dateDebut = $dateValide($saisie['date_debut']);
+    $dateFin = $dateValide($saisie['date_fin']);
+
+    if ($dateDebut === null || $dateFin === null || $dateFin < $dateDebut) {
+        $afficherAccueil($dateJour, 'R2 : vérifiez les dates et leur ordre.', 'erreur', $saisie);
+        return;
+    }
+
+    if ($dateDebut->diff($dateFin)->days + 1 > 5) {
+        $afficherAccueil($dateJour, 'R2 : la durée ne peut pas dépasser 5 jours.', 'erreur', $saisie);
+        return;
+    }
+
     $insertion = $pdo->prepare(
         "INSERT INTO reservations
             (client, menu, couverts, date_debut, date_fin, montant, statut, date_reservation)
@@ -48,10 +100,10 @@ Flight::route('POST /reserver', static function () use ($afficherAccueil): void 
     );
     $insertion->execute([
         ':client' => $client,
-        ':menu' => $menu,
+        ':menu' => $saisie['menu'],
         ':couverts' => $couverts,
-        ':date_debut' => $dateDebut,
-        ':date_fin' => $dateFin,
+        ':date_debut' => $saisie['date_debut'],
+        ':date_fin' => $saisie['date_fin'],
         ':date_reservation' => $dateJour,
     ]);
 
