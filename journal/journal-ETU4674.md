@@ -10,11 +10,12 @@
 
 | Date | Tâche | Hash du commit | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
 |---|---|---|---|---|
-| 2026-12-18 13:39 | Dépôt public créé, premier commit ETU004674-ETU4821-cantine | d47a0fe | ERREUR 500 des l'entre | Anjamahefa vois aussi l'erreur|
-| 2026-12-18 14:20 | php init | d47a0fe | affichege de la page | Anjamahefa arrive a voir la liste des reservation |
-| 2026-12-18 14:20 | application des regles dans 3 | d47a0fe | ca ffiche rien mais les regle marche | Anjamahefa |
-| 2026-12-18 14:49 | creation du route POST /reserver dans `index.php` | f6edc21 | jeux d'essai verifier test du fonction dans un autre site | Anjamahefa |
-|  |  |  |  |  |
+| 2026-12-18 13:39 | Dépôt public créé, premier commit ETU004674-ETU4821-cantine | d47a0fe | Hors jeux numérotés : erreur 500 observée au démarrage | Anjamahefa a aussi observé l'erreur |
+| 2026-12-18 14:20 | Initialisation de la base et affichage de la page | d47a0fe | Hors jeux numérotés : page et liste des réservations affichées | Anjamahefa a vérifié l'affichage |
+| 2026-12-18 14:20 | Lecture des règles communes de la section 3 | d47a0fe | À vérifier avec les cas N1-01 à N1-24; aucun cas distinct pour la section 3 | Anjamahefa |
+| 2026-12-18 14:49 | Création de la route POST /reserver dans `index.php` | f6edc21 | À refaire/identifier : N1-09 vérifie l'enregistrement et le message de succès | Anjamahefa |
+| 2026-12-18 14:49 | Ajout des vérifications R1 et R2 | 7aace96 | À faire : N1-01 à N1-14 | Anjamahefa a relu et validé le code |
+| 2026-12-18 15:45 | Relecture du T3 (R3 et R4) et préparation des tests | — | À faire : N1-15 à N1-24 | Analyse du code faite à 15:45; essais navigateur à exécuter. |
 |  |  |  |  |  |
 |  |  |  |  |  |
 |  |  |  |  |  |
@@ -23,8 +24,9 @@
 
 ## Difficultés rencontrées
 
--
--
+- un peut lent dans la connexion du GIT
+- ne saisi pas encore bien la fonctionnalite et les choses a faire dans la base Sqlite neccessitant une assistance
 -
 
 ## Apprentissages
+- fonctionnalite `preg_match()` : sert a verifier si la saisi est compose du chiffrea dans l'argument
