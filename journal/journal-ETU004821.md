@@ -14,7 +14,7 @@ Une ligne par tâche (ou par correction importante).
 
 | Date | Tâche | Hash du commit | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
 |---|---|---|---|---|
-| 2026-12-18 13:51 | clone du depot, composer install,php bin/init-db.php, page affichée | | | Lecture du premier commit « cantine-s3-Andriamanantsoa-Rakotovao » en ligne avec Mikajy |
+| 2026-12-18 13:51 | clone du depot, composer install,php bin/init-db.php, page affichée | 33a93f9 | Page d'accueil affichée | Lecture du premier commit « cantine-s3-Andriamanantsoa-Rakotovao » en ligne avec Mikajy |
 | | | | | |
 | | | | | |
 
