@@ -5,6 +5,7 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use App\Database;
+use App\PrixReservation;
 
 Flight::set('flight.views.path', __DIR__ . '/../views');
 
@@ -42,9 +43,10 @@ Flight::route('POST /reserver', static function () use ($afficherAccueil): void 
     $couverts = $couvertsValides ? (int) $couvertsTexte : 0;
 
     $pdo = Database::connexion();
-    $requeteMenu = $pdo->prepare('SELECT code FROM menus WHERE code = :menu');
+    $requeteMenu = $pdo->prepare('SELECT prix FROM menus WHERE code = :menu');
     $requeteMenu->execute([':menu' => $saisie['menu']]);
-    $menuExiste = $requeteMenu->fetchColumn() !== false;
+    $prixCouvert = $requeteMenu->fetchColumn();
+    $menuExiste = $prixCouvert !== false;
 
     if (mb_strlen($client) < 1 || mb_strlen($client) > 40 || !$couvertsValides || $couverts < 1 || $couverts > 50 || !$menuExiste) {
         $afficherAccueil($dateJour, 'R1 : vérifiez le nom, les couverts et le menu.', 'erreur', $saisie);
@@ -101,11 +103,19 @@ Flight::route('POST /reserver', static function () use ($afficherAccueil): void 
         }
     }
 
+    $nombreJours = (int) $dateDebut->diff($dateFin)->days + 1;
+    $ecartJours = (int) $dateJourValide->diff($dateDebut)->days;
+    $montant = PrixReservation::calculer($couverts, $nombreJours, (int) $prixCouvert, $ecartJours);
+
     $insertion = $pdo->prepare(
         "INSERT INTO reservations
             (client, menu, couverts, date_debut, date_fin, montant, statut, date_reservation)
         VALUES
+<<<<<<< Updated upstream
             (:client, :menu, :couverts, :date_debut, :date_fin, 0, 'confirmee', :date_reservation)",
+=======
+            (:client, :menu, :couverts, :date_debut, :date_fin, :montant, 'confirmee', :date_reservation)"
+>>>>>>> Stashed changes
     );
     $insertion->execute([
         ':client' => $client,
@@ -113,10 +123,12 @@ Flight::route('POST /reserver', static function () use ($afficherAccueil): void 
         ':couverts' => $couverts,
         ':date_debut' => $saisie['date_debut'],
         ':date_fin' => $saisie['date_fin'],
+        ':montant' => $montant,
         ':date_reservation' => $dateJour,
     ]);
 
-    $afficherAccueil($dateJour, 'Réservation enregistrée.', 'succes');
+    $montantFormate = number_format($montant, 0, '', ' ');
+    $afficherAccueil($dateJour, "Réservation enregistrée. Montant : $montantFormate Ar.", 'succes');
 });
 
 Flight::start();
