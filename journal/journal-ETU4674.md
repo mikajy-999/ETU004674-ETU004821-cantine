@@ -12,7 +12,7 @@
 |---|---|---|---|---|
 |  2026-12-18 13:39 | Dépôt public créé, premier commit ETU004674-ETU4821-cantine | d47a0fe | ERREUR 500 des l'entre |  |
 | 2026-12-18 14:20 | php init | d47a0fe | affichege de la page |  |
-|  |  |  |  |  |
+|  2026-12-18 14:20 | application des regles dans 3 | d47a0fe | ca ffiche rien mais les regle marche |  |
 |  |  |  |  |  |
 
 

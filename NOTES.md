@@ -4,10 +4,10 @@
 
 | | Nom et prénom | Numéro d'étudiant | Identifiant GitHub ou GitLab |
 |---|---|---|---|
-| Étudiant A | | ETU | |
-| Étudiant B | | ETU | |
+| Étudiant A | Andriamanantsoa Ramanitra Mikajy | ETU | 4674 |
+| Étudiant B | Rakotovao | ETU | 4821 |
 
-Adresse du dépôt public : 
+Adresse du dépôt public : https://github.com/mikajy-999/cantine-s3-Andriamanantsoa-Rakotovao
 
 ---
 
