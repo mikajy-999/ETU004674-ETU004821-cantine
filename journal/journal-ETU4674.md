@@ -16,6 +16,7 @@
 | 2026-12-18 14:49 | Création de la route POST /reserver dans `index.php` | f6edc21 | À refaire/identifier : N1-09 vérifie l'enregistrement et le message de succès | Anjamahefa |
 | 2026-12-18 14:49 | Ajout des vérifications R1 et R2 | 7aace96 | À faire : N1-01 à N1-14 | Anjamahefa a relu et validé le code |
 | 2026-12-18 15:45 | Relecture du T3 (R3 et R4) et préparation des tests | — | À faire : N1-15 à N1-24 | Analyse du code faite à 15:45; essais navigateur à exécuter. |
+| 2026-12-18 16:16 | Relecture du T5 : calcul du montant R5, R6 et R7 | 0bc5fd5 | À faire : N2-01 à N2-09; essais bloqués jusqu'à la correction du conflit | Analyse à 16:19 : `PrixReservation::calculer` semble suivre l'ordre demandé. `public/index.php` contient encore des marqueurs de conflit Git dans la requête INSERT; demander à Anjamahefa de les résoudre avant les tests. |
 |  |  |  |  |  |
 |  |  |  |  |  |
 |  |  |  |  |  |
