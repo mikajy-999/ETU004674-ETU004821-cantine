@@ -111,11 +111,7 @@ Flight::route('POST /reserver', static function () use ($afficherAccueil): void 
         "INSERT INTO reservations
             (client, menu, couverts, date_debut, date_fin, montant, statut, date_reservation)
         VALUES
-<<<<<<< Updated upstream
-            (:client, :menu, :couverts, :date_debut, :date_fin, 0, 'confirmee', :date_reservation)",
-=======
             (:client, :menu, :couverts, :date_debut, :date_fin, :montant, 'confirmee', :date_reservation)"
->>>>>>> Stashed changes
     );
     $insertion->execute([
         ':client' => $client,
