@@ -17,6 +17,7 @@ Une ligne par demande.
 | 2 | 2026-12-18 | Copilot | Implémenter les règles R3 (délai de préparation) et R4 (disponibilité) pour T3. | Gardée : les contrôles ont été ajoutés après R1/R2 et avant l’enregistrement. | Relecture statique selon l’énoncé et les données de démonstration ; essais PHP non exécutés. | — |
 | 3 | 2026-12-18 | Copilot | Répondre aux questions de réflexion du niveau 1 et vérifier les jeux d’essai N1 pour T4. | Réponses rédigées ; l’exécution des jeux d’essai n’a pas été autorisée. | Réponses comparées à l’énoncé ; aucun jeu N1 exécuté. | — |
 | 4 | 2026-12-18 | Copilot | Implémenter le calcul du montant R5-R7, son enregistrement et son affichage pour T5. | Gardée : calcul séparé et montant calculé utilisé lors de l’enregistrement. | Comparaison statique aux règles et exemples N2 ; essais PHP non exécutés. | 0bc5fd5 |
+| 5 | 2026-12-18 | Copilot | Répondre aux questions de niveau 2 et préparer les tests T7 des annulations R8. | Réponses rédigées ; tests N2-10 à N2-19 bloqués car T6 n’est pas présent dans le code examiné. | Énoncé et route vérifiés sur le commit `2788be8` ; aucun test d’annulation exécuté. | 2788be8 |
 
 ## Bilan personnel
 
