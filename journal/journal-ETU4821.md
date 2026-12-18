@@ -20,6 +20,7 @@ Une ligne par tâche (ou par correction importante).
 | 2026-12-18 15:32 | Réalisation de T3 : ajout des contrôles R3 et R4 dans la route de réservation |  | N1-15 à N1-24 examinés statiquement (essais non exécutés) | T3 réalisé par RAKOTOVAO Anjamahefa (ETU4821) ; relecture croisée par Mikajy (ETU4674) à faire |
 | 2026-12-18 15:44 | T4 : réponses aux questions et préparation des essais du niveau 1 | 0119bd4 | N1-01 à N1-24 | L’exécution des essais n’a pas été autorisée ; relecture de T3 par Mikajy (ETU4674) à faire |
 | 2026-12-18 | T5 : calcul du montant R5-R7, enregistrement et affichage du montant | 0bc5fd5 | N2-01 à N2-09 (essais non exécutés) | Relecture croisée par Mikajy (ETU4674) à faire |
+| 2026-12-18 16:44 | T7 : réponses aux questions et tests croisés du niveau 2 | 2788be8 | N2-10 à N2-19 bloqués : la route `POST /annuler/@id` est absente | En attente de T6 d’Andriamanantsoa Mikajy (ETU4674) ; Mikajy teste T5 de son côté |
 | | | | | |
 | | | | | |
 

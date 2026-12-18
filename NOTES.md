@@ -80,7 +80,10 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ## Nos décisions
 
-(Écrivez ici les choix du binôme : où se trouve chaque règle, pourquoi, les difficultés.)
+- R1 à R4 sont vérifiées dans la route `POST /reserver` de `public/index.php`, dans l’ordre demandé et avant l’enregistrement. R4 vérifie chaque jour et ne compte que les réservations confirmées.
+- Le calcul R5 à R7 est isolé dans `App\PrixReservation::calculer` (`src/PrixReservation.php`). Les montants restent des entiers en Ariary et le calcul suit l’ordre base, majoration, remise, puis arrondi.
+- La date du jour est fournie au formulaire pour rendre les délais et les tests reproductibles, sans dépendre de l’horloge du serveur.
+- La validation des dates et la disponibilité sur toute une période demandent de vérifier chaque borne et chaque jour. La route d’annulation R8 (T6) reste à ajouter; le formulaire est déjà présent dans `views/accueil.php`.
 
 ---
 
@@ -94,6 +97,6 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ### Niveau 2
 
-1. 
-2. 
-3. 
+1. En PHP, `0.1 + 0.2 == 0.3` vaut `false`, car les nombres à virgule ne sont pas toujours représentés exactement. Garder les montants en Ariary entiers évite ces erreurs d’arrondi.
+2. Garder la réservation avec le statut « annulée » préserve l’historique. La supprimer ferait perdre les détails de la réservation ainsi que la date d’annulation et le remboursement.
+3. Passer la date en paramètre rend les tests reproductibles, quelle que soit la date réelle du serveur. Cela permet aussi de tester facilement les limites, comme deux ou sept jours avant.
