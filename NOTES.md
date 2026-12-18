@@ -88,9 +88,9 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ### Niveau 1
 
-1. 
-2. 
-3. 
+1. Les contrôles du navigateur peuvent améliorer la saisie, mais ils ne suffisent pas : un utilisateur peut les contourner et envoyer directement une requête HTTP. Le serveur doit donc vérifier les données avant de les enregistrer.
+2. Dans `public/index.php`, la requête de disponibilité ne prend en compte que les lignes dont `statut = 'confirmee'`. Sans ce filtre, les réservations annulées consommeraient encore des places et Mme Hanta pourrait voir des demandes refusées à tort.
+3. Un ordre fixe rend le résultat prévisible et évite de contrôler les règles suivantes avec des données déjà invalides. Par exemple, un nom vide accompagné d’une date impossible viole R1 et R2 ; R1 s’affiche en premier.
 
 ### Niveau 2
 
