@@ -92,6 +92,43 @@ Flight::route('POST /reserver', static function () use ($afficherAccueil): void 
         return;
     }
 
+    $dateJourValide = $dateValide($dateJour);
+    if ($dateJourValide === null || $dateDebut < $dateJourValide->modify('+2 days')) {
+        $afficherAccueil(
+            $dateJour,
+            'R3 : le premier jour doit être au moins deux jours après la date du jour.',
+            'erreur',
+            $saisie
+        );
+        return;
+    }
+
+    $requeteDisponibilite = $pdo->prepare(
+        "SELECT COALESCE(SUM(couverts), 0)
+         FROM reservations
+         WHERE statut = 'confirmee'
+           AND date_debut <= :jour_fin
+           AND date_fin >= :jour_debut"
+    );
+    for ($jour = $dateDebut; $jour <= $dateFin; $jour = $jour->modify('+1 day')) {
+        $date = $jour->format('Y-m-d');
+        $requeteDisponibilite->execute([
+            ':jour_debut' => $date,
+            ':jour_fin' => $date,
+        ]);
+        $couvertsDejaReserves = (int) $requeteDisponibilite->fetchColumn();
+
+        if ($couvertsDejaReserves + $couverts > 120) {
+            $afficherAccueil(
+                $dateJour,
+                'R4 : le nombre de couverts dépasse la capacité disponible pour un ou plusieurs jours.',
+                'erreur',
+                $saisie
+            );
+            return;
+        }
+    }
+
     $insertion = $pdo->prepare(
         "INSERT INTO reservations
             (client, menu, couverts, date_debut, date_fin, montant, statut, date_reservation)

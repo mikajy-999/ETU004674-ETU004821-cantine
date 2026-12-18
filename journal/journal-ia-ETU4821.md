@@ -14,7 +14,7 @@ Une ligne par demande.
 | N° | Date | Outil | Demande (résumé) | Réponse : gardée, modifiée ou rejetée (pourquoi) | Vérification faite | Hash du commit |
 |---|---|---|---|---|---|---|
 | 1 | 2026-12-18 | Copilot | Aider à relire le T2 de Mikajy (R1 et R2) et à consigner la relecture croisée | Gardée, après vérification des informations dans le code et de la formulation du journal | Comparaison statique de `public/index.php` aux règles R1/R2 ; essais PHP non exécutés | — |
-| 2 | | | | | | |
+| 2 | 2026-12-18 | Copilot | Implémenter les règles R3 (délai de préparation) et R4 (disponibilité) pour T3. | Gardée : les contrôles ont été ajoutés après R1/R2 et avant l’enregistrement. | Relecture statique selon l’énoncé et les données de démonstration ; essais PHP non exécutés. | — |
 
 ## Bilan personnel
 
