@@ -111,11 +111,7 @@ Flight::route('POST /reserver', static function () use ($afficherAccueil): void 
         "INSERT INTO reservations
             (client, menu, couverts, date_debut, date_fin, montant, statut, date_reservation)
         VALUES
-<<<<<<< Updated upstream
-            (:client, :menu, :couverts, :date_debut, :date_fin, 0, 'confirmee', :date_reservation)",
-=======
             (:client, :menu, :couverts, :date_debut, :date_fin, :montant, 'confirmee', :date_reservation)"
->>>>>>> Stashed changes
     );
     $insertion->execute([
         ':client' => $client,
@@ -129,6 +125,84 @@ Flight::route('POST /reserver', static function () use ($afficherAccueil): void 
 
     $montantFormate = number_format($montant, 0, '', ' ');
     $afficherAccueil($dateJour, "Réservation enregistrée. Montant : $montantFormate Ar.", 'succes');
+});
+
+Flight::route('POST /annuler/@id', static function (string $id) use ($afficherAccueil): void {
+    $donnees = Flight::request()->data->getData();
+    $dateJourTexte = $donnees['date_jour'] ?? '';
+    $dateJourTexte = is_string($dateJourTexte) ? $dateJourTexte : '';
+    $idReservation = filter_var($id, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+
+    $dateJour = DateTimeImmutable::createFromFormat('!Y-m-d', $dateJourTexte);
+    $erreursDate = DateTimeImmutable::getLastErrors();
+    if (
+        $idReservation === false
+        || $dateJour === false
+        || ($erreursDate !== false && ($erreursDate['warning_count'] > 0 || $erreursDate['error_count'] > 0))
+        || $dateJour->format('Y-m-d') !== $dateJourTexte
+    ) {
+        $afficherAccueil($dateJourTexte, 'R8 : réservation ou date du jour invalide.', 'erreur');
+        return;
+    }
+
+    $pdo = Database::connexion();
+    $requete = $pdo->prepare('SELECT * FROM reservations WHERE id = :id');
+    $requete->execute([':id' => $idReservation]);
+    $reservation = $requete->fetch();
+
+    if ($reservation === false || $reservation['statut'] !== 'confirmee') {
+        $afficherAccueil($dateJourTexte, 'R8 : réservation inconnue ou déjà annulée.', 'erreur');
+        return;
+    }
+
+    $dateDebut = DateTimeImmutable::createFromFormat('!Y-m-d', (string) $reservation['date_debut']);
+    $erreursDebut = DateTimeImmutable::getLastErrors();
+    if (
+        $dateDebut === false
+        || ($erreursDebut !== false && ($erreursDebut['warning_count'] > 0 || $erreursDebut['error_count'] > 0))
+        || $dateDebut->format('Y-m-d') !== $reservation['date_debut']
+    ) {
+        $afficherAccueil($dateJourTexte, 'R8 : date de début de la réservation invalide.', 'erreur');
+        return;
+    }
+
+    $ecart = (int) $dateJour->diff($dateDebut)->format('%r%a');
+    if ($ecart < 0) {
+        $afficherAccueil($dateJourTexte, 'R8 : une réservation déjà commencée ne peut pas être annulée.', 'erreur');
+        return;
+    }
+
+    $montant = (int) $reservation['montant'];
+    if ($ecart >= 7) {
+        $remboursement = $montant;
+    } elseif ($ecart >= 3) {
+        $remboursement = intdiv($montant * 50, 100);
+    } else {
+        $remboursement = 0;
+    }
+
+    $miseAJour = $pdo->prepare(
+        "UPDATE reservations
+         SET statut = 'annulee', date_annulation = :date_annulation, remboursement = :remboursement
+         WHERE id = :id AND statut = 'confirmee'"
+    );
+    $miseAJour->execute([
+        ':date_annulation' => $dateJourTexte,
+        ':remboursement' => $remboursement,
+        ':id' => $idReservation,
+    ]);
+
+    if ($miseAJour->rowCount() !== 1) {
+        $afficherAccueil($dateJourTexte, 'R8 : la réservation a déjà été annulée.', 'erreur');
+        return;
+    }
+
+    $remboursementFormate = number_format($remboursement, 0, '', ' ');
+    $afficherAccueil(
+        $dateJourTexte,
+        "Annulation enregistrée. Remboursement : $remboursementFormate Ar.",
+        'succes'
+    );
 });
 
 Flight::start();
