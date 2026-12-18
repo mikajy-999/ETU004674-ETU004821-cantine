@@ -8,12 +8,7 @@ use App\Database;
 
 Flight::set('flight.views.path', __DIR__ . '/../views');
 
-$afficherAccueil = static function (
-    string $dateJour = '2026-03-02',
-    ?string $message = null,
-    string $type = 'succes',
-    array $saisie = []
-): void {
+$afficherAccueil = static function (string $dateJour = '2026-03-02', ?string $message = null, string $type = 'succes', array $saisie = []): void {
     $pdo = Database::connexion();
 
     Flight::render('accueil', [
@@ -32,9 +27,7 @@ Flight::route('GET /', static function () use ($afficherAccueil): void {
 
 Flight::route('POST /reserver', static function () use ($afficherAccueil): void {
     $donnees = Flight::request()->data->getData();
-    $texte = static fn (string $champ): string => is_string($donnees[$champ] ?? null)
-        ? $donnees[$champ]
-        : '';
+    $texte = static fn(string $champ): string => is_string($donnees[$champ] ?? null) ? $donnees[$champ] : '';
     $saisie = [
         'client' => $texte('client'),
         'menu' => $texte('menu'),
@@ -53,14 +46,7 @@ Flight::route('POST /reserver', static function () use ($afficherAccueil): void 
     $requeteMenu->execute([':menu' => $saisie['menu']]);
     $menuExiste = $requeteMenu->fetchColumn() !== false;
 
-    if (
-        mb_strlen($client) < 1
-        || mb_strlen($client) > 40
-        || !$couvertsValides
-        || $couverts < 1
-        || $couverts > 50
-        || !$menuExiste
-    ) {
+    if (mb_strlen($client) < 1 || mb_strlen($client) > 40 || !$couvertsValides || $couverts < 1 || $couverts > 50 || !$menuExiste) {
         $afficherAccueil($dateJour, 'R1 : vérifiez le nom, les couverts et le menu.', 'erreur', $saisie);
         return;
     }
@@ -69,11 +55,7 @@ Flight::route('POST /reserver', static function () use ($afficherAccueil): void 
         $date = DateTimeImmutable::createFromFormat('!Y-m-d', $texte);
         $erreurs = DateTimeImmutable::getLastErrors();
 
-        if (
-            $date === false
-            || ($erreurs !== false && ($erreurs['warning_count'] > 0 || $erreurs['error_count'] > 0))
-            || $date->format('Y-m-d') !== $texte
-        ) {
+        if ($date === false || ($erreurs !== false && ($erreurs['warning_count'] > 0 || $erreurs['error_count'] > 0)) || $date->format('Y-m-d') !== $texte) {
             return null;
         }
 
@@ -94,21 +76,16 @@ Flight::route('POST /reserver', static function () use ($afficherAccueil): void 
 
     $dateJourValide = $dateValide($dateJour);
     if ($dateJourValide === null || $dateDebut < $dateJourValide->modify('+2 days')) {
-        $afficherAccueil(
-            $dateJour,
-            'R3 : le premier jour doit être au moins deux jours après la date du jour.',
-            'erreur',
-            $saisie
-        );
+        $afficherAccueil($dateJour, 'R3 : le premier jour doit être au moins deux jours après la date du jour.', 'erreur', $saisie);
         return;
     }
 
     $requeteDisponibilite = $pdo->prepare(
         "SELECT COALESCE(SUM(couverts), 0)
-         FROM reservations
-         WHERE statut = 'confirmee'
-           AND date_debut <= :jour_fin
-           AND date_fin >= :jour_debut"
+        FROM reservations
+        WHERE statut = 'confirmee'
+        AND date_debut <= :jour_fin
+        AND date_fin >= :jour_debut",
     );
     for ($jour = $dateDebut; $jour <= $dateFin; $jour = $jour->modify('+1 day')) {
         $date = $jour->format('Y-m-d');
@@ -119,12 +96,7 @@ Flight::route('POST /reserver', static function () use ($afficherAccueil): void 
         $couvertsDejaReserves = (int) $requeteDisponibilite->fetchColumn();
 
         if ($couvertsDejaReserves + $couverts > 120) {
-            $afficherAccueil(
-                $dateJour,
-                'R4 : le nombre de couverts dépasse la capacité disponible pour un ou plusieurs jours.',
-                'erreur',
-                $saisie
-            );
+            $afficherAccueil($dateJour, 'R4 : le nombre de couverts dépasse la capacité disponible pour un ou plusieurs jours.', 'erreur', $saisie);
             return;
         }
     }
@@ -133,7 +105,7 @@ Flight::route('POST /reserver', static function () use ($afficherAccueil): void 
         "INSERT INTO reservations
             (client, menu, couverts, date_debut, date_fin, montant, statut, date_reservation)
         VALUES
-            (:client, :menu, :couverts, :date_debut, :date_fin, 0, 'confirmee', :date_reservation)"
+            (:client, :menu, :couverts, :date_debut, :date_fin, 0, 'confirmee', :date_reservation)",
     );
     $insertion->execute([
         ':client' => $client,
